@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VMST e.V. – Notfallseite</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <h1>🚨 NOTFALL</h1>
+  <p>Vermisstensuche Sachsen Thüringen e.V.</p>
+</header>
+
+<main>
+
+<section class="card info">
+  <h2>Über diese Seite</h2>
+  <p>
+    Diese Seite dient der schnellen Hilfe im Einsatz.
+    Sie ermöglicht direkte Anrufe sowie die Anzeige
+    des aktuellen Standorts und weiterer Helferfunktionen.
+  </p>
+  <p class="danger">Bei akuter Lebensgefahr sofort <b>112</b> wählen!</p>
+</section>
+
+<section class="card emergency">
+  <button class="btn emergency-btn" onclick="callDirect('112')">
+    📞 112 – NOTRUF
+  </button>
+</section>
+
+<section class="card leaders">
+  <h2>Einsatzleiter kontaktieren</h2>
+  <button class="btn sos-btn" data-call="015906255875">🚨 Einsatzleiter Einsatz</button>
+  <button class="btn sos-btn" data-call="+491709876543">🚨 Einsatzleiter Koordination</button>
+</section>
+
+<section id="countdownPanel" class="card countdown hidden">
+  <p>Anruf startet in</p>
+  <div id="timer">10</div>
+  <button class="btn abort-btn" onclick="abort()">❌ Abbrechen</button>
+</section>
+
+<section class="card location">
+  <h2>📍 Aktueller Standort</h2>
+  <p id="coords">Standort wird ermittelt…</p>
+  <p id="accuracy"></p>
+  <a id="mapsLink" target="_blank" class="map-link hidden">🗺️ In Google Maps öffnen</a>
+</section>
+
+<section class="card compass">
+  <h2>🧭 Kompass</h2>
+  <p id="direction">Nicht aktiv</p>
+  <button class="btn small-btn" onclick="enableCompass()">🧭 Kompass aktivieren</button>
+</section>
+
+<section class="card status">
+  <h2>🧍 Zustand & Hinweise</h2>
+
+  <div class="status-grid">
+    <button class="status-btn" onclick="setStatus('Ansprechbar')">✅ Ansprechbar</button>
+    <button class="status-btn" onclick="setStatus('Verletzt')">🩸 Verletzt</button>
+    <button class="status-btn" onclick="setStatus('Nicht ansprechbar')">❗ Nicht ansprechbar</button>
+    <button class="status-btn" onclick="setStatus('Unterkühlt')">🥶 Unterkühlt</button>
+  </div>
+
+  <p id="statusText" class="status-text">Kein Status gewählt</p>
+</section>
+
+<section class="card helpers">
+  <h2>🧰 Helferfunktionen</h2>
+  <button class="btn tool-btn" onclick="copyCoords()">📋 Koordinaten kopieren</button>
+  <button class="btn tool-btn" onclick="shareLocation()">📤 Standort teilen</button>
+  <button class="btn tool-btn" onclick="showBattery()">🔋 Akkustand anzeigen</button>
+  <button class="btn tool-btn" onclick="flashlight()">🔦 Signal / Taschenlampe</button>
+</section>
+
+</main>
+
+<footer>
+  <p>© Team Vermisstensuche Sachsen / Thüringen  e.V. – Diese Seite ersetzt keinen offiziellen Notruf</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
